@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Association des juristes du centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --ink: #121826;
+      --muted: #556070;
+      --line: #e2ddd2;
+      --navy: #14213d;
+      --navy-2: #1f335c;
+      --gold: #a67c2e;
+      --gold-soft: #f6efe0;
+      --ok: #1b6b48;
+      --ok-bg: #e7f5ee;
+      --warn: #8a5314;
+      --warn-bg: #fdf2e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* En-tête et navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .crest {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #f4d58d;
+      display: grid;
+      place-items: center;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--navy);
+    }
+
+    /* Bannière principale */
+    .hero {
+      padding: 64px 0 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #e5d4b0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--navy);
+      max-width: 24ch;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 64ch;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-2);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .doc-link {
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .doc-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Barre de recherche et filtres */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .toolbar input {
+      flex: 1 1 260px;
+    }
+
+    .toolbar select {
+      min-width: 200px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: var(--warn-bg);
+      color: var(--warn);
+      margin-bottom: 20px;
+    }
+
+    .status-pill.live {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .empty-state {
+      color: var(--muted);
+      padding: 18px 0;
+    }
+
+    /* Contact et adhésion */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-box a {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Pied de page */
+    footer {
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header id="accueil">
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand">
+        <span class="crest" aria-hidden="true">AJ</span>
+        <span>Association des juristes du centre</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#a-propos">À propos</a>
+        <a href="#ressources">Ressources</a>
+        <a href="#evenements">Événements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">Vie juridique &amp; entraide étudiante</span>
+        <h1>Ressources juridiques et vie associative au service des étudiants en droit</h1>
+        <p>L'Association des juristes du centre rassemble les étudiants pour partager des supports de travail, organiser des rencontres juridiques et accompagner chaque promotion.</p>
+        <div class="actions">
+          <a href="#ressources" class="btn btn-primary">Découvrir les ressources</a>
+          <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="a-propos">
+      <div class="container">
+        <div class="section-head">
+          <h2>À propos de l'association</h2>
+          <p>Créée pour soutenir les étudiants en droit tout au long de leur parcours universitaire, l'Association des juristes du centre favorise l'entraide, l'échange de documents et la formation pratique.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Entraide académique</h3>
+            <p>Fiches, méthodes, corrigés et repères utiles pour réviser efficacement.</p>
+          </article>
+          <article class="card">
+            <h3>Vie juridique</h3>
+            <p>Conférences, ateliers, débats et initiatives portées par les membres.</p>
+          </article>
+          <article class="card">
+            <h3>Communauté ouverte</h3>
+            <p>Un espace clair et accessible pour suivre l'actualité de l'association.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ressources">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ressources et documents</h2>
+          <p>Retrouvez ici les documents partagés par l'association, classés par thème ou niveau pour faciliter vos recherches.</p>
+        </div>
+
+        <div id="sheet-status" class="status-pill">
+          <span>Mode démonstration actif — connectez votre lien CSV Google Sheet dans le script pour afficher vos documents en direct.</span>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="search-input" placeholder="Rechercher un document, une matière ou un mot-clé..." aria-label="Rechercher un document" />
+          <select id="category-filter" aria-label="Filtrer par catégorie">
+            <option value="all">Toutes les catégories</option>
+          </select>
+        </div>
+
+        <div id="resources-list" class="grid"></div>
+        <p id="empty-state" class="empty-state" hidden>Aucun document ne correspond à votre recherche pour le moment.</p>
+      </div>
+    </section>
+
+    <section id="evenements">
+      <div class="container">
+        <div class="section-head">
+          <h2>Événements et rencontres</h2>
+          <p>Conférences, ateliers pratiques, tables rondes et temps forts organisés par l'association tout au long de l'année.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Conférences &amp; interventions juridiques</h3>
+            <p>Échanges avec des enseignants, praticiens et acteurs du monde juridique autour de thèmes d'actualité.</p>
+          </article>
+          <article class="card">
+            <h3>Ateliers méthodologie et plaidoirie</h3>
+            <p>Sessions pratiques pour progresser sur l'analyse, la rédaction juridique et l'expression orale.</p>
+          </article>
+          <article class="card">
+            <h3>Rencontres étudiantes</h3>
+            <p>Temps d'accueil, d'entraide entre promotions et de vie associative au fil du semestre.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Rejoindre et contacter l'association</h2>
+          <p>Vous souhaitez proposer une ressource, participer à un projet ou entrer en contact avec l'équipe ? Écrivez-nous ou suivez nos actualités.</p>
+        </div>
+        <div class="contact-box">
+          <p><strong>E-mail :</strong> <a href="mailto:contact@exemple-association.fr">contact@exemple-association.fr</a></p>
+          <p><strong>Adhésion &amp; réseaux :</strong> Ajoutez ici votre lien d'inscription ou vos pages officielles.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <p>Association des juristes du centre — Espace dédié aux étudiants en droit.</p>
+      <p>© 2026 Association des juristes du centre. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Remplacez cette URL par le lien CSV publié de votre Google Sheet lorsque vous serez prêt.
+    const GOOGLE_SHEET_CSV_URL = "";
+
+    const fallbackResources = [
+      {
+        title: "Méthodologie du commentaire d'arrêt",
+        category: "Méthodologie",
+        description: "Structure type, conseils de lecture et étapes clés pour rédiger un commentaire clair.",
+        url: "#ressources"
+      },
+      {
+        title: "Fiche repère — Organisation des juridictions",
+        category: "Droit processuel",
+        description: "Synthèse des degrés de juridiction et compétences essentielles pour les révisions.",
+        url: "#ressources"
+      },
+      {
+        title: "Guide d'accueil des nouveaux membres",
+        category: "Vie associative",
+        description: "Présentation des pôles, charte de partage et modalités de participation aux projets.",
+        url: "#contact"
+      }
+    ];
+
+    const searchInput = document.getElementById("search-input");
+    const categoryFilter = document.getElementById("category-filter");
+    const resourcesList = document.getElementById("resources-list");
+    const emptyState = document.getElementById("empty-state");
+    const statusPill = document.getElementById("sheet-status");
+
+    let allResources = [...fallbackResources];
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        const next = line[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          current += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function csvToResources(csvText) {
+      const lines = csvText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      if (lines.length < 2) return [];
+
+      const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
+      const titleIdx = headers.findIndex((h) => ["title", "titre", "nom"].includes(h));
+      const catIdx = headers.findIndex((h) => ["category", "categorie", "catégorie", "theme", "thème"].includes(h));
+      const descIdx = headers.findIndex((h) => ["description", "resume", "résumé", "details"].includes(h));
+      const urlIdx = headers.findIndex((h) => ["url", "lien", "link"].includes(h));
+
+      return lines.slice(1).map((line) => {
+        const cols = parseCsvLine(line);
+        return {
+          title: cols[titleIdx >= 0 ? titleIdx : 0] || "Document sans titre",
+          category: cols[catIdx >= 0 ? catIdx : 1] || "Général",
+          description: cols[descIdx >= 0 ? descIdx : 2] || "",
+          url: cols[urlIdx >= 0 ? urlIdx : 3] || "#ressources"
+        };
+      });
+    }
+
+    function populateCategories(items) {
+      const currentValue = categoryFilter.value;
+      const categories = [...new Set(items.map((item) => item.category).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "fr")
+      );
+
+      categoryFilter.innerHTML = '<option value="all">Toutes les catégories</option>';
+      categories.forEach((cat) => {
+        const option = document.createElement("option");
+        option.value = cat;
+        option.textContent = cat;
+        categoryFilter.appendChild(option);
+      });
+
+      if (categories.includes(currentValue)) {
+        categoryFilter.value = currentValue;
+      }
+    }
+
+    function renderResources() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedCategory = categoryFilter.value;
+
+      const filtered = allResources.filter((item) => {
+        const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
+        const matchesQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      resourcesList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.hidden = false;
+        return;
+      }
+
+      emptyState.hidden = true;
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const badge = document.createElement("span");
+        badge.className = "tag";
+        badge.textContent = item.category;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const desc = document.createElement("p");
+        desc.textContent = item.description;
+
+        const link = document.createElement("a");
+        link.className = "doc-link";
+        link.href = item.url;
+        link.textContent = "Consulter le document";
+        if (/^https?:\/\//i.test(item.url)) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+
+        card.append(badge, title, desc, link);
+        resourcesList.appendChild(card);
+      });
+    }
+
+    async function initResources() {
+      populateCategories(allResources);
+      renderResources();
+
+      if (!GOOGLE_SHEET_CSV_URL) return;
+
+      try {
+        const response = await fetch(GOOGLE_SHEET_CSV_URL);
+        if (!response.ok) throw new Error("Erreur réseau");
+        const csvText = await response.text();
+        const sheetItems = csvToResources(csvText);
+
+        if (sheetItems.length > 0) {
+          allResources = sheetItems;
+          populateCategories(allResources);
+          renderResources();
+          statusPill.classList.add("live");
+          statusPill.innerHTML = "<span>Documents synchronisés en direct avec votre Google Sheet.</span>";
+        }
+      } catch (err) {
+        statusPill.innerHTML = "<span>Impossible de charger le Google Sheet pour le moment — affichage des documents locaux.</span>";
+      }
+    }
+
+    searchInput.addEventListener("input", renderResources);
+    categoryFilter.addEventListener("change", renderResources);
+
+    initResources();
+  </script>
+</body>
+</html>
